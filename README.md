@@ -128,9 +128,15 @@ Key modules:
 
 ## Configuration
 
-The bot uses environment variables (via `pydantic-settings`) and typically a `.env` file.
+The bot uses environment variables (via `pydantic-settings`) loaded from a `.env` file.
 
-Create a `.env` file in the project root:
+A template is provided at `app/.env.example`. Copy it to `app/.env` and fill in your real values:
+
+```bash
+cp app/.env.example app/.env
+```
+
+Then edit `app/.env`:
 
 ```env
 BOT_TOKEN=123456789:YOUR_TELEGRAM_BOT_TOKEN
@@ -139,6 +145,8 @@ FFMPEG_BIN=ffmpeg
 
 - `BOT_TOKEN` — your bot token from @BotFather.
 - `FFMPEG_BIN` — binary name or full path to ffmpeg (`ffmpeg` by default).
+
+> **Note:** `.env` is git-ignored and must never be committed — only `app/.env.example` (with placeholder values) is tracked. Keep your real `BOT_TOKEN` out of version control.
 
 ---
 
